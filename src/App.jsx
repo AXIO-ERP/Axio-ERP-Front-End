@@ -1,17 +1,26 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import LoginPage from '@/features/auth/LoginPage.jsx'
+import { SessionProvider } from '@/features/auth/SessionProvider.jsx'
+import { ProtectedRoute, PublicOnlyRoute } from '@/features/auth/routeGuards.jsx'
+import DashboardPage from '@/features/dashboard/DashboardPage.jsx'
+import AppShell from '@/shared/layout/AppShell.jsx'
 
-function App() {
+export default function App() {
   return (
-    <>
-      <h1>
-        lets start working on users
-      </h1>
-    </>
+    <BrowserRouter>
+      <SessionProvider>
+        <Routes>
+          <Route element={<PublicOnlyRoute />}>
+            <Route path="/login" element={<LoginPage />} />
+          </Route>
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppShell />}>
+              <Route path="/" element={<DashboardPage />} />
+            </Route>
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </SessionProvider>
+    </BrowserRouter>
   )
 }
-
-export default App
