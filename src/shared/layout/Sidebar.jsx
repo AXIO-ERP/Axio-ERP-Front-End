@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import logo from '@/assets/axio-logo.png'
 import { NAV_ITEMS } from '@/app/navigation.js'
+import { useSession } from '@/features/auth/sessionContext.js'
 
 const itemBase = 'flex items-center gap-[10px] rounded-lg px-[10px] py-[9px] cursor-pointer'
 const itemIdle = 'hover:bg-[#EEF3FB]'
@@ -26,6 +27,11 @@ function NavIcon({ path }) {
 }
 
 export default function Sidebar() {
+  const { user } = useSession()
+
+  // Entries that name a permission are shown only to users who hold it.
+  const items = NAV_ITEMS.filter((item) => !item.permission || user?.permissions?.includes(item.permission))
+
   return (
     <aside className="w-[248px] flex-none border-r border-[#E4E9F1] bg-[#F2F5FC] px-3 py-4 max-[860px]:w-auto max-[860px]:border-b max-[860px]:border-r-0">
       {/* Logo: the supplied logo file, unmodified, cropped by the box to the wordmark (34px high, as designed) */}
@@ -40,7 +46,7 @@ export default function Sidebar() {
         <b className="text-[10px] tracking-[.1em] text-[#0B6B4A]">ERP SYSTEM</b>
       </div>
 
-      {NAV_ITEMS.map((item) =>
+      {items.map((item) =>
         item.section ? (
           <div
             key={item.section}
@@ -52,7 +58,7 @@ export default function Sidebar() {
           <NavLink
             key={item.label}
             to={item.to}
-            end
+            end={item.to === '/'}
             className={({ isActive }) => `${itemBase} ${isActive ? itemActive : itemIdle}`}
           >
             <NavIcon path={item.icon} />
