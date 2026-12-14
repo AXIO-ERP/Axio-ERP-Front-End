@@ -1,7 +1,8 @@
-// Sidebar entries exactly as in the supplied design (labels, order, icons).
+// Sidebar entries as in the supplied design (labels, order, icons), plus "User Management",
+// which the design does not list: without an entry the pages would be unreachable.
 // `to` is the route an entry opens. `null` means "not connected yet": the entry is
 // drawn as designed but is inert. Whoever builds a module sets its `to` here.
-// Only Dashboard has a page at this stage.
+// `permission` hides an entry from users who do not hold it.
 
 export const NAV_ITEMS = [
   {
@@ -32,6 +33,12 @@ export const NAV_ITEMS = [
   },
   { section: 'ROLES & PERMISSIONS' },
   {
+    label: 'User Management',
+    to: '/users',
+    permission: 'identity.user.read',
+    icon: 'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  },
+  {
     label: 'Roles',
     to: null,
     icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
@@ -43,7 +50,14 @@ export const NAV_ITEMS = [
   },
 ]
 
-// Breadcrumb label for the current path. The design falls back to "Axio".
+// Breadcrumb label for the current path: the entry with the longest matching route
+// ("/users/123/edit" -> "User Management"). The design falls back to "Axio".
 export function breadcrumbFor(pathname) {
-  return NAV_ITEMS.find((item) => item.to === pathname)?.label ?? 'Axio'
+  const matches = NAV_ITEMS.filter(
+    (item) =>
+      item.to &&
+      (item.to === '/' ? pathname === '/' : pathname === item.to || pathname.startsWith(`${item.to}/`)),
+  ).sort((a, b) => b.to.length - a.to.length)
+
+  return matches[0]?.label ?? 'Axio'
 }
