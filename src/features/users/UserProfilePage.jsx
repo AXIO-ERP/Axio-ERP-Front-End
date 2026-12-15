@@ -46,7 +46,7 @@ function HistoryCard({ audit, canAudit }) {
       <ul className="m-0 list-none p-0">
         {audit.data.items.slice(0, 5).map((entry) => (
           <li key={entry.id} className="flex gap-3 border-b border-[#E4E9F1] py-2 last:border-b-0">
-            <span className="mt-[6px] h-2 w-2 flex-none rounded-full bg-[#60D9A7]" />
+            <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-[#60D9A7]" />
             <span className="min-w-0">
               <b>{actionLabel(entry.action)}</b>
               <span className="block text-xs text-[#5B6B7F]">{formatDateTime(entry.timestampUtc)}</span>

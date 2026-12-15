@@ -60,7 +60,7 @@ function InfoRow({ label, children }) {
   return (
     <div className="flex justify-between gap-4 border-b border-[#EDF1F8] py-2 last:border-b-0">
       <span className="text-sm text-[#53645B]">{label}</span>
-      <span className="min-w-0 break-words text-right text-sm font-medium text-[#172B43]">
+      <span className="min-w-0 wrap-break-word text-right text-sm font-medium text-[#172B43]">
         {children}
       </span>
     </div>

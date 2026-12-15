@@ -112,7 +112,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-dvh bg-[#f5f5f5] [font-size:min(calc(100dvw/26.3125),max(12px,min(16px,calc(100dvh/42.125))))]">
+    <main className="flex min-h-dvh bg-[#f5f5f5] text-[min(calc(100dvw/26.3125),max(12px,min(16px,calc(100dvh/42.125))))]">
       <div className="m-auto h-[42.125em] w-[26.3125em] rounded-[.875em] bg-[#5fd8a6] px-[.75em] py-[.5em]">
         <section className="h-full rounded-[.75em] bg-white pl-[3.9375em] pt-[1.375em]">
           {/* Logo: the wordmark part of the supplied logo, unmodified file, cropped by the box */}
