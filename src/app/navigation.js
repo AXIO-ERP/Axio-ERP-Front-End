@@ -14,6 +14,7 @@ export const NAV_ITEMS = [
   {
     label: 'Employees',
     to: null,
+    activeWhen: /^\/employees(\/|$)/,
     icon: 'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
   },
   {
@@ -45,7 +46,8 @@ export const NAV_ITEMS = [
   },
   {
     label: 'Permission Management',
-    to: null,
+    to: '/permission-management',
+    permission: 'identity.permission.read',
     icon: 'M15 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 12l-8 8v1h3v-2h2v-2h2',
   },
 ]
@@ -53,11 +55,11 @@ export const NAV_ITEMS = [
 // Breadcrumb label for the current path: the entry with the longest matching route
 // ("/users/123/edit" -> "User Management"). The design falls back to "Axio".
 export function breadcrumbFor(pathname) {
-  const matches = NAV_ITEMS.filter(
-    (item) =>
-      item.to &&
-      (item.to === '/' ? pathname === '/' : pathname === item.to || pathname.startsWith(`${item.to}/`)),
-  ).sort((a, b) => b.to.length - a.to.length)
+  const matches = NAV_ITEMS.filter((item) =>
+    item.to
+      ? item.to === '/' ? pathname === '/' : pathname === item.to || pathname.startsWith(`${item.to}/`)
+      : item.activeWhen?.test(pathname),
+  ).sort((a, b) => (b.to?.length ?? 0) - (a.to?.length ?? 0))
 
   return matches[0]?.label ?? 'Axio'
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useHasPermission } from '@/features/auth/usePermission.js'
+import { useSession } from '@/features/auth/sessionContext.js'
 import { usePermissionCatalog } from '@/features/users/hooks.js'
 import {
   Btn,
@@ -10,7 +11,6 @@ import {
   LOAD_ERROR,
   NO_PERMISSION,
   Pill,
-  UNAVAILABLE,
   thClass,
   tdClass,
 } from '@/shared/ui/primitives.jsx'
@@ -91,8 +91,10 @@ function Chevron({ open }) {
 
 export default function ProfilePermissionsTab({ user, effective }) {
   const navigate = useNavigate()
+  const { user: me } = useSession()
   const canAssign = useHasPermission('identity.user.assignRole')
   const canReadCatalog = useHasPermission('identity.permission.read')
+  const canManage = useHasPermission('identity.userPermissionException.manage') && me?.id !== user.id
   const catalog = usePermissionCatalog(canReadCatalog)
   const [open, setOpen] = useState([])
 
@@ -152,10 +154,11 @@ export default function ProfilePermissionsTab({ user, effective }) {
           actions={
             <div className="flex flex-wrap items-center gap-3">
               {canAssign && <Btn onClick={() => navigate(`/users/${user.id}/edit`)}>Edit Roles</Btn>}
-              {/* Exceptions are managed in Permission Management (another developer's area). */}
-              <Btn variant="primary" aria-disabled="true" title={UNAVAILABLE}>
-                Manage Permissions
-              </Btn>
+              {canManage && (
+                <Btn variant="primary" onClick={() => navigate(`/employees/${user.id}/permissions`)}>
+                  Manage Permissions
+                </Btn>
+              )}
             </div>
           }
         />

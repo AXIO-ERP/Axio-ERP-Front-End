@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import logo from '@/assets/axio-logo.png'
 import { NAV_ITEMS } from '@/app/navigation.js'
 import { useSession } from '@/features/auth/sessionContext.js'
@@ -27,6 +27,7 @@ function NavIcon({ path }) {
 }
 
 export default function Sidebar() {
+  const { pathname } = useLocation()
   const { user } = useSession()
 
   // Entries that name a permission are shown only to users who hold it.
@@ -66,7 +67,12 @@ export default function Sidebar() {
           </NavLink>
         ) : (
           // STATIC: no page behind this entry yet. Drawn as designed, inert.
-          <div key={item.label} aria-disabled="true" className={`${itemBase} ${itemIdle}`}>
+          // Entries can still light up for routes that belong to them.
+          <div
+            key={item.label}
+            aria-disabled="true"
+            className={`${itemBase} ${item.activeWhen?.test(pathname) ? itemActive : itemIdle}`}
+          >
             <NavIcon path={item.icon} />
             {item.label}
           </div>

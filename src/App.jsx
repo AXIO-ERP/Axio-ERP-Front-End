@@ -4,6 +4,9 @@ import { RequirePermission } from '@/features/auth/RequirePermission.jsx'
 import { SessionProvider } from '@/features/auth/SessionProvider.jsx'
 import { ProtectedRoute, PublicOnlyRoute } from '@/features/auth/routeGuards.jsx'
 import DashboardPage from '@/features/dashboard/DashboardPage.jsx'
+import EmployeeAllPermissionsPage from '@/features/permissions/EmployeeAllPermissionsPage.jsx'
+import ManageEmployeePermissionsPage from '@/features/permissions/ManageEmployeePermissionsPage.jsx'
+import PermissionManagementPage from '@/features/permissions/PermissionManagementPage.jsx'
 import CreateUserPage from '@/features/users/CreateUserPage.jsx'
 import EditUserPage from '@/features/users/EditUserPage.jsx'
 import UserProfilePage from '@/features/users/UserProfilePage.jsx'
@@ -33,6 +36,12 @@ export default function App() {
                 </Route>
                 <Route element={<RequirePermission permission="identity.user.update" />}>
                   <Route path="/users/:id/edit" element={<EditUserPage />} />
+                </Route>
+
+                <Route element={<RequirePermission permission="identity.permission.read" />}>
+                  <Route path="/permission-management" element={<PermissionManagementPage />} />
+                  <Route path="/employees/:employeeId/permissions" element={<ManageEmployeePermissionsPage />} />
+                  <Route path="/users/:employeeId/permissions" element={<EmployeeAllPermissionsPage />} />
                 </Route>
               </Route>
             </Route>

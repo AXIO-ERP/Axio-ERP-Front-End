@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useHasPermission } from '@/features/auth/usePermission.js'
 import ProfileActivityTab from '@/features/users/ProfileActivityTab.jsx'
 import ProfilePermissionsTab from '@/features/users/ProfilePermissionsTab.jsx'
@@ -117,7 +116,9 @@ function Profile({ user }) {
   const canUpdate = useHasPermission('identity.user.update')
   const canAudit = useHasPermission('identity.audit.read')
   const status = useAccountStatus()
-  const [tab, setTab] = useState(TABS[0].key)
+  const [params, setParams] = useSearchParams()
+  const requested = params.get('tab')
+  const tab = TABS.some((item) => item.key === requested) ? requested : TABS[0].key
 
   // Effective permissions exist only for active users (the backend answers 404 otherwise).
   const effective = useEffectivePermissions(user.id, user.isActive)
@@ -149,7 +150,11 @@ function Profile({ user }) {
         </div>
       </Card>
 
-      <TabBar tabs={TABS} current={tab} onChange={setTab} />
+      <TabBar
+        tabs={TABS}
+        current={tab}
+        onChange={(key) => setParams(key === TABS[0].key ? {} : { tab: key })}
+      />
 
       {tab === 'overview' && <Overview user={user} effective={effective} audit={audit} canAudit={canAudit} />}
       {tab === 'permissions' && <ProfilePermissionsTab user={user} effective={effective} />}
