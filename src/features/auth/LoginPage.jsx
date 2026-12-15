@@ -119,7 +119,7 @@ export default function LoginPage() {
           <div className="relative h-[2.8125em] w-[6.125em] overflow-hidden">
             <img
               src={logo}
-              alt="Axio ERP"
+              alt="Axio ERP logo"
               className="absolute left-[-1.4567em] top-[-1.339em] w-[9.2644em] max-w-none"
             />
           </div>
