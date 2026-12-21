@@ -1,11 +1,12 @@
-import { NavLink, useLocation } from 'react-router-dom'
-import logo from '@/assets/axio-logo.png'
-import { NAV_ITEMS } from '@/app/navigation.js'
-import { useSession } from '@/features/auth/sessionContext.js'
+import { NavLink, useLocation } from "react-router-dom";
+import logo from "@/assets/axio-logo.png";
+import { NAV_ITEMS } from "@/app/navigation.js";
+import { useSession } from "@/features/auth/sessionContext.js";
 
-const itemBase = 'flex items-center gap-[10px] rounded-lg px-[10px] py-[9px] cursor-pointer'
-const itemIdle = 'hover:bg-[#EEF3FB]'
-const itemActive = 'bg-[#60D9A7] font-semibold text-[#06251A]'
+const itemBase =
+  "flex items-center gap-[10px] rounded-lg px-[10px] py-[9px] cursor-pointer";
+const itemIdle = "hover:bg-[#EEF3FB]";
+const itemActive = "bg-[#60D9A7] font-semibold text-[#06251A]";
 
 function NavIcon({ path }) {
   return (
@@ -23,19 +24,23 @@ function NavIcon({ path }) {
     >
       <path d={path} />
     </svg>
-  )
+  );
 }
 
-export default function Sidebar() {
-  const { pathname } = useLocation()
-  const { user } = useSession()
+export default function Sidebar({ isOpen, onClose }) {
+  const { pathname } = useLocation();
+  const { user } = useSession();
 
-  // Entries that name a permission are shown only to users who hold it.
-  const items = NAV_ITEMS.filter((item) => !item.permission || user?.permissions?.includes(item.permission))
+  const items = NAV_ITEMS.filter(
+    (item) => !item.permission || user?.permissions?.includes(item.permission),
+  );
 
   return (
-    <aside className="w-[248px] flex-none border-r border-[#E4E9F1] bg-[#F2F5FC] px-3 py-4 max-[860px]:w-auto max-[860px]:border-b max-[860px]:border-r-0">
-      {/* Logo: the supplied logo file, unmodified, cropped by the box to the wordmark (34px high, as designed) */}
+    <aside
+      className={`fixed inset-y-0 left-0 z-30 w-[248px] flex-none overflow-y-auto border-r border-[#E4E9F1] bg-[#F2F5FC] px-3 py-4 transition-transform duration-300 ease-in-out min-[861px]:sticky min-[861px]:top-0 min-[861px]:h-dvh min-[861px]:translate-x-0 ${
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      }`}
+    >
       <div className="px-2 pb-[14px] pt-1">
         <div className="relative h-[34px] w-[73.8px] overflow-hidden">
           <img
@@ -59,15 +64,16 @@ export default function Sidebar() {
           <NavLink
             key={item.label}
             to={item.to}
-            end={item.to === '/'}
-            className={({ isActive }) => `${itemBase} ${isActive ? itemActive : itemIdle}`}
+            end={item.to === "/" || item.to === "/inventory/stock"}
+            onClick={onClose}
+            className={({ isActive }) =>
+              `${itemBase} ${isActive ? itemActive : itemIdle}`
+            }
           >
             <NavIcon path={item.icon} />
             {item.label}
           </NavLink>
         ) : (
-          // STATIC: no page behind this entry yet. Drawn as designed, inert.
-          // Entries can still light up for routes that belong to them.
           <div
             key={item.label}
             aria-disabled="true"
@@ -79,7 +85,6 @@ export default function Sidebar() {
         ),
       )}
 
-      {/* STATIC: version label as designed; no backend source for it. */}
       <div className="mt-10 flex justify-between rounded-lg border border-[#E4E9F1] p-[10px] text-[11px] font-semibold text-[#0B6B4A] max-[860px]:hidden">
         <span>
           <i className="mr-[6px] inline-block h-2 w-2 rounded-full bg-[#60D9A7]" />
@@ -88,5 +93,5 @@ export default function Sidebar() {
         <span>v4.2</span>
       </div>
     </aside>
-  )
+  );
 }
