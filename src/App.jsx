@@ -4,6 +4,7 @@ import { RequirePermission } from '@/features/auth/RequirePermission.jsx'
 import { SessionProvider } from '@/features/auth/SessionProvider.jsx'
 import { ProtectedRoute, PublicOnlyRoute } from '@/features/auth/routeGuards.jsx'
 import DashboardPage from '@/features/dashboard/DashboardPage.jsx'
+import { inventoryRoutes } from '@/features/inventory/inventory.routes.jsx'
 import EmployeeAllPermissionsPage from '@/features/permissions/EmployeeAllPermissionsPage.jsx'
 import ManageEmployeePermissionsPage from '@/features/permissions/ManageEmployeePermissionsPage.jsx'
 import PermissionManagementPage from '@/features/permissions/PermissionManagementPage.jsx'
@@ -29,7 +30,6 @@ export default function App() {
             <Route element={<ProtectedRoute />}>
               <Route element={<AppShell />}>
                 <Route path="/" element={<DashboardPage />} />
-
                 <Route element={<RequirePermission permission="identity.user.read" />}>
                   <Route path="/users" element={<UsersPage />} />
                   <Route path="/users/:id" element={<UserProfilePage />} />
@@ -62,6 +62,11 @@ export default function App() {
                     </Route>
                   </Route>
                 </Route>
+              </Route>
+            </Route>
+            <Route element={<ProtectedRoute />}>
+              <Route element={<AppShell />}>
+                {inventoryRoutes}
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
