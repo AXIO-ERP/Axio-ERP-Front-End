@@ -8,6 +8,7 @@ const ICONS = {
     '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>',
   role: '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/>',
   layers: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+  sort: '<path d="M12 3v18"/><path d="m8 7 4-4 4 4"/><path d="m16 17-4 4-4-4"/>',
 }
 
 export default function FilterDropdown({ options = [], value, onChange, icon = 'layers', interactive = true }) {

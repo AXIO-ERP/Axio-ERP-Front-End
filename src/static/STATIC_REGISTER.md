@@ -12,7 +12,6 @@ its row.
 | Login | "Forget password" link | `src/features/auth/LoginPage.jsx` | No password-reset endpoints | Forgot-password and reset-password endpoints |
 | Shell | Sidebar entries: Employees, Departments, Attendance, Leave Management | `src/app/navigation.js` | No HR module and no pages | HR endpoints; then set `to` for each entry |
 | Shell | Sidebar entries: Roles, Permission Management | `src/app/navigation.js` | Owned by other developers | Their pages; then set `to` for each entry |
-| Shell | Inventory sidebar entries for Catalog and Stock Control, while their pages are empty | `src/features/inventory/inventory.pages.js` | Owned by other developers | Nothing from the backend: the entry connects itself once the page file has a default export |
 | Shell | Sidebar version label ("v4.2") | `src/shared/layout/Sidebar.jsx` | No version source | A version or build-info source |
 | Shell | Header notification bell and its red dot | `src/shared/layout/Header.jsx` | No notifications backend | Notification endpoints |
 | Shell | Header title text ("Business Owner") | `src/shared/layout/Header.jsx` | Not provided by the backend; the roles are shown instead | A job-title field on the profile |
