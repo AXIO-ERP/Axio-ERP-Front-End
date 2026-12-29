@@ -139,7 +139,7 @@ function Profile({ user }) {
             <p className="m-0 mt-1 text-[#5B6B7F]">
               <span className="break-all">{user.id}</span>
               <br />
-              {user.email}
+              <span className="break-all">{user.email}</span>
             </p>
           </div>
           {canUpdate && (
